@@ -1,0 +1,12 @@
+FROM ubuntu:latest
+
+RUN apt update &&\
+    apt upgrade -y &&\
+    useradd -rm -u 1000 -U manager
+
+WORKDIR /home/manager/
+COPY --chown=manager:manager bin/manager .
+
+USER 1000
+
+ENTRYPOINT ["./manager"]
